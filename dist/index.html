@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kongruenzsätze Jg. 7 / Eri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/basis.css">
+<link rel="stylesheet" href="shared/kg.css">
+<script>(function(){var box;function show(t){try{if(!box){box=document.createElement("div");box.title="Zum Schließen antippen";box.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7b1e1e;color:#fff;font:13px/1.4 monospace;padding:8px 12px;max-height:40vh;overflow:auto";box.addEventListener("click",function(){box.remove();box=null});(document.body||document.documentElement).appendChild(box)}var d=document.createElement("div");d.textContent=t;box.appendChild(d)}catch(e){}}
+window.addEventListener("error",function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){show("Datei nicht geladen: "+(t.src||t.href))}else{show("Fehler: "+(e.message||"")+" ("+String(e.filename||"").split("/").pop()+":"+e.lineno+")")}},true);
+window.addEventListener("unhandledrejection",function(e){show("Fehler: "+(e.reason&&e.reason.message||e.reason))})})();</script>
+</head>
+<body>
+<div class="nv-stickybar" id="kg-sticky">
+  <header class="nv-header" id="kg-header">
+    <div class="nv-header-inner">
+      <div class="nv-header-text">
+        <div class="nv-eyebrow" id="kg-eyebrow"></div>
+        <h1 class="nv-title" id="kg-title"></h1>
+        <p class="nv-subtitle" id="kg-subtitle"></p>
+      </div>
+      <div class="nv-header-menu">
+        <button class="nv-header-toggle" id="kg-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="nv-header-toggle-label" id="kg-menu-label">Optionen</span><span class="nv-header-toggle-icon" aria-hidden="true">▾</span>
+        </button>
+        <div class="nv-menu" id="kg-menu" role="menu" hidden>
+          <button class="nv-menu-item" role="menuitem" type="button" data-action="collapse" id="kg-mi-collapse">Einklappen</button>
+          <button class="nv-menu-item" role="menuitem" type="button" data-action="expand" id="kg-mi-expand">Ausklappen</button>
+          <div class="nv-menu-sep" role="separator"></div>
+          <button class="nv-menu-item" role="menuitem" type="button" data-lang="de" id="kg-mi-de">Deutsch</button>
+          <button class="nv-menu-item" role="menuitem" type="button" data-lang="uk" id="kg-mi-uk">Українська</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="nv-tabs" role="tablist" aria-label="Kapitel"></nav>
+</div>
+<main class="nv-app">
+  <section class="nv-panel" role="tabpanel" id="panel-start"></section>
+  <section class="nv-panel" role="tabpanel" id="panel-theorie"></section>
+  <section class="nv-panel" role="tabpanel" id="panel-loes"></section>
+  <section class="nv-panel" role="tabpanel" id="panel-aufg1"></section>
+  <section class="nv-panel" role="tabpanel" id="panel-aufg2"></section>
+  <section class="nv-panel" role="tabpanel" id="panel-karten"></section>
+  <section class="nv-panel" role="tabpanel" id="panel-videos"></section>
+  <section class="nv-panel" role="tabpanel" id="panel-wissen"></section>
+</main>
+<script src="libs/three.min.js"></script>
+<script src="shared/kg-geo.js"></script>
+<script src="shared/kg-3d.js"></script>
+<script src="shared/kg-app.js"></script>
+<script src="inhalt/szenen-theorie.js"></script>
+<script src="inhalt/theorie.js"></script>
+
+<script src="inhalt/loesungen-5-12.js"></script>
+<script src="inhalt/aufgaben.js"></script>
+<script src="inhalt/karten.js"></script>
+
+
+<script src="inhalt/rahmen.js"></script>
+<script>KG.start();</script>
+<footer class="urheber-be" role="contentinfo" style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 28px;margin:28px auto 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(128,128,128,.35);font:12px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:inherit;opacity:.72;text-align:center;clear:both;position:relative;z-index:1"><span>Copyright B. Ericke - Schuljahr 2026/2027.</span><span>Nur für den Unterricht.</span><span>Weitergabe, Veränderungen, Veröffentlichung durch Dritte nicht gestattet.</span></footer>
+</body>
+</html>

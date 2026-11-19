@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarten – Kongruenzsätze Jg. 7 / Eri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/lernkarten.css">
+<style>
+/* Ergänzungen für die Kongruenz-Karten */
+.kg-svg{display:block;width:100%;height:auto}
+.kg-papier{fill:#fff}.kg-karo{stroke:#dbe4f2;stroke-width:.6}
+.kg-l{stroke-linecap:round;fill:none}.kg-d{stroke:#27313f;stroke-width:2}.kg-h{stroke:#5d7fb0;stroke-width:1}.kg-m{stroke:#d61f69;stroke-width:3}.kg-gg{stroke:#2f80ed;stroke-width:3}.kg-dash{stroke-dasharray:6 5}
+.kg-p{fill:#27313f}.kg-sec{fill:rgba(255,138,31,.5)}.kg-secm{fill:rgba(232,53,127,.45)}.kg-fl{fill:rgba(47,128,237,.1)}
+.kg-t{font:700 13px "Public Sans",sans-serif;fill:#27313f;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.kg-tm{fill:#b8195c}.kg-tw{fill:#a84b00}.kg-tg{fill:#1760c4}.kg-th{fill:#5d7fb0;font-size:11px}.kg-tpn{font-size:15px}
+.k-skizze{border:.2mm solid var(--karte-line);border-radius:1.5mm;padding:.5mm;background:#fff}
+.k-skizze .kg-svg{margin:0 auto}
+.k-skizze.kon .kg-svg{max-height:62mm;max-width:100% !important}
+.seite.innen-l .k-skizze .kg-svg,.seite.vorne .k-skizze .kg-svg{max-height:34mm}
+.k-schritte{margin:0;padding-left:4.4mm;font-size:7.3pt;line-height:1.3}
+.k-schritte li{margin:0 0 .35mm}
+.seite.hinten .ergebnis{font-size:8.6pt;color:#b8195c}
+.seite.vorne .aufgabe-text p{margin:0 0 1.6mm}
+.seite.vorne{font-size:8.9pt}
+</style>
+</head>
+<body class="lernkarten">
+<header class="lk-kopf"><div><div class="eyebrow" id="lk-eyebrow"></div><h1 class="titel" id="lk-titel">Lernkarten</h1></div>
+  <div class="kopf-werkzeuge"><a class="knopf" id="lk-zurueck" href="index.html#karten">☰ Übersicht</a> <button class="knopf" id="lk-lang" type="button">Українська</button> <button class="knopf primaer" id="lk-druck" type="button">🖨 Karte drucken</button></div></header>
+<p class="lk-hinweis" id="lk-hinweis"></p>
+<nav class="lk-auswahl" id="lk-auswahl"></nav>
+<main class="lk-bahn" id="lk-bahn"></main>
+<script src="shared/kg-geo.js"></script>
+<script src="inhalt/karten.js"></script>
+<script src="shared/lernkarten.js"></script>
+<script>KG_KARTEN_START();</script>
+</body>
+</html>

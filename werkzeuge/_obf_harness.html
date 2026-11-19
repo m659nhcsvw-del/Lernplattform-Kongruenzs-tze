@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Obfuskations-Werkbank (nur zum Bauen von dist/)</title></head>
+<body>
+<script src="/werkzeuge/_obf/javascript-obfuscator.browser.js"></script>
+<script>
+const CORE_OPTS = {
+  compact: true, simplify: true,
+  controlFlowFlattening: true, controlFlowFlatteningThreshold: 0.4,
+  deadCodeInjection: true, deadCodeInjectionThreshold: 0.15,
+  stringArray: true, stringArrayEncoding: ["base64"], stringArrayThreshold: 1,
+  rotateStringArray: true, shuffleStringArray: true, stringArrayIndexShift: true,
+  stringArrayWrappersCount: 2, stringArrayWrappersChainedCalls: true,
+  splitStrings: true, splitStringsChunkLength: 12,
+  identifierNamesGenerator: "hexadecimal", renameGlobals: false,
+  selfDefending: true, numbersToExpressions: true, transformObjectKeys: true,
+  target: "browser"
+};
+const CONTENT_OPTS = {
+  compact: true, simplify: true,
+  controlFlowFlattening: true, controlFlowFlatteningThreshold: 0.1,
+  deadCodeInjection: true, deadCodeInjectionThreshold: 0.1,
+  stringArray: true, stringArrayEncoding: ["rc4"], stringArrayThreshold: 1,
+  rotateStringArray: true, shuffleStringArray: true, stringArrayIndexShift: true,
+  stringArrayWrappersCount: 1, stringArrayWrappersChainedCalls: true,
+  splitStrings: false,
+  identifierNamesGenerator: "hexadecimal", renameGlobals: false,
+  selfDefending: true, transformObjectKeys: true,
+  target: "browser"
+};
+
+function toBase64(bytes) {
+  let bin = "", chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+function randKeyHex(n) {
+  const b = crypto.getRandomValues(new Uint8Array(n));
+  return [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+// Hüllschicht: codiert die GESAMTE (bereits verschleierte) Datei als Base64/XOR-Block mit eigenem Lade-Stummel.
+// Verhindert, dass auch nur der Rest-Klartext in Template-Strings beim Ansehen der Datei lesbar bleibt.
+function wrap(code) {
+  const key = randKeyHex(24);
+  const bytes = new TextEncoder().encode(code);
+  const kb = []; for (let i = 0; i < key.length; i += 2) kb.push(parseInt(key.substr(i, 2), 16));
+  const x = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) x[i] = bytes[i] ^ kb[i % kb.length];
+  const b64 = toBase64(x);
+  const loader = `(function(){var k="${key}",b="${b64}";function h(s){var a=[];for(var i=0;i<s.length;i+=2)a.push(parseInt(s.substr(i,2),16));return a}var kb=h(k),bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i)^kb[i%kb.length];var s=new TextDecoder("utf-8").decode(u);(0,eval)(s)})();`;
+  return JavaScriptObfuscator.obfuscate(loader, {
+    compact: true, identifierNamesGenerator: "hexadecimal",
+    stringArray: true, stringArrayEncoding: ["base64"], stringArrayThreshold: 1,
+    rotateStringArray: true, shuffleStringArray: true, target: "browser"
+  }).getObfuscatedCode();
+}
+
+window.__obf1 = async function (relPath, kategorie) {
+  const t0 = performance.now();
+  const src = await (await fetch("/" + relPath, { cache: "no-store" })).text();
+  const opts = kategorie === "core" ? CORE_OPTS : CONTENT_OPTS;
+  const layer1 = JavaScriptObfuscator.obfuscate(src, opts).getObfuscatedCode();
+  const out = wrap(layer1);
+  const r = await fetch("/save?path=" + encodeURIComponent(relPath), { method: "POST", body: out });
+  return { relPath, inBytes: src.length, layer1Bytes: layer1.length, outBytes: out.length, ms: Math.round(performance.now() - t0), saved: r.ok };
+};
+window.__ready = true;
+</script>
+</body></html>
