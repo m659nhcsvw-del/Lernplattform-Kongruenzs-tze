@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lernkarten – Kongruenzsätze Jg. 7 / Eri</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/fonts.css">
 <link rel="stylesheet" href="shared/lernkarten.css">
 <style>
 /* Ergänzungen für die Kongruenz-Karten */
@@ -25,13 +23,31 @@
 .seite.hinten .ergebnis{font-size:8.6pt;color:#b8195c}
 .seite.vorne .aufgabe-text p{margin:0 0 1.6mm}
 .seite.vorne{font-size:8.9pt}
+/* Filmstreifen innen links */
+.k-film{background:#1f2733;border-radius:1.6mm;padding:1.6mm 2.2mm;display:grid;grid-template-columns:1fr 1fr;gap:1.4mm;margin-bottom:2mm;position:relative}
+.k-film::before,.k-film::after{content:"";position:absolute;top:1mm;bottom:1mm;width:1.1mm;background:repeating-linear-gradient(#1f2733 0 1.2mm,#fff 1.2mm 2.2mm)}
+.k-film::before{left:.5mm}.k-film::after{right:.5mm}
+.k-fr{background:#fff;border-radius:1mm;padding:.6mm;display:flex;flex-direction:column}
+.k-fr-bild{position:relative}.k-fr-bild .kg-svg{max-height:21mm;margin:0 auto}
+.k-fr-n{position:absolute;left:.4mm;top:.2mm;background:var(--akz,#334);color:#fff;border-radius:50%;width:3.6mm;height:3.6mm;font:700 6pt/3.6mm "Public Sans",sans-serif;text-align:center}
+.k-fr-text{font-size:6.2pt;line-height:1.2;color:#27313f;padding-top:.4mm}
+/* Film am Bildschirm */
+.lk-film{max-width:1100px;margin:10px auto 14px;padding:12px 14px;border:1px solid #d8dee8;border-radius:14px;background:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 18px}
+.lkf-kopf{grid-column:1/-1;font-weight:700}
+.lkf-bild .kg-svg{max-height:320px;margin:0 auto}
+.lkf-liste{margin:0;padding-left:1.4em;font-size:.95rem}.lkf-liste li{padding:3px 6px;border-radius:6px;cursor:pointer;margin-bottom:2px;color:#556}
+.lkf-liste li.cur{background:#e8f0fd;color:#123;font-weight:700}.lkf-liste li.done{color:#123}
+.lkf-knopf{grid-column:1/-1;display:flex;gap:8px}
+@media (max-width:700px){.lk-film{grid-template-columns:1fr}}
+@media print{.lk-film{display:none!important}}
 </style>
 </head>
 <body class="lernkarten">
 <header class="lk-kopf"><div><div class="eyebrow" id="lk-eyebrow"></div><h1 class="titel" id="lk-titel">Lernkarten</h1></div>
-  <div class="kopf-werkzeuge"><a class="knopf" id="lk-zurueck" href="index.html#karten">☰ Übersicht</a> <button class="knopf" id="lk-lang" type="button">Українська</button> <button class="knopf primaer" id="lk-druck" type="button">🖨 Karte drucken</button></div></header>
+  <div class="kopf-werkzeuge"><a class="knopf" id="lk-zurueck" href="./#karten">☰ Übersicht</a> <button class="knopf" id="lk-lang" type="button">Українська</button> <button class="knopf primaer" id="lk-druck" type="button">🖨 Karte drucken</button></div></header>
 <p class="lk-hinweis" id="lk-hinweis"></p>
 <nav class="lk-auswahl" id="lk-auswahl"></nav>
+<section class="lk-film" id="lk-film"></section>
 <main class="lk-bahn" id="lk-bahn"></main>
 <script src="shared/kg-geo.js"></script>
 <script src="inhalt/karten.js"></script>

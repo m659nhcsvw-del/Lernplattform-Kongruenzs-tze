@@ -1,0 +1,115 @@
+/* pruefen.css — Abschlusstest, Übungsklassenarbeit, Checkliste, Klappkarten, Filmstreifen */
+#panel-check,#panel-arbeit,#panel-test{--line:var(--nv-border);--card:var(--nv-surface);--ink:var(--nv-text);--ink-soft:var(--nv-text-muted);--a:var(--nv-accent);--a-soft:var(--nv-accent-soft);--b:var(--kg-blue);--b-soft:var(--nv-surface-2);--d:var(--kg-orange);--d-soft:var(--nv-amber-soft);--bg:var(--nv-bg);--soft-fill:var(--nv-surface-2);
+  --l4:#2f8f4e;--l4s:#e3f3e8;--l3:#5a8f2e;--l3s:#eef6e2;--l2:#b9770e;--l2s:#fdf1dc;--l1:#b8325a;--l1s:#fbe5ec}
+/* ===== Checkliste (Aufbau wie Checkliste 11F) ===== */
+.ck{--l4:#2f7d58;--l3:#6aa84f;--l2:#c9741f;--l1:#b23a48;--l4s:#dff1e6;--l3s:#e8f2dc;--l2s:#faead8;--l1s:#f8dfe2;max-width:900px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ck{--l4:#4caf80;--l3:#8cc56a;--l2:#e08f3e;--l1:#d46a76;--l4s:#1c3a2b;--l3s:#25351c;--l2s:#43301a;--l1s:#46222a}}
+:root[data-theme="dark"] .ck{--l4:#4caf80;--l3:#8cc56a;--l2:#e08f3e;--l1:#d46a76;--l4s:#1c3a2b;--l3s:#25351c;--l2s:#43301a;--l1s:#46222a}
+.ck-school{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;font-size:.84rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+.ck-school span:nth-child(3){color:var(--ink-soft);font-weight:500}
+.ck-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0 6px}
+.ck-lg{border-radius:10px;padding:7px 10px;font-size:.82rem;font-weight:600;border:1.5px solid}
+.ck-lg.s4{background:var(--l4s);border-color:var(--l4)}.ck-lg.s3{background:var(--l3s);border-color:var(--l3)}.ck-lg.s2{background:var(--l2s);border-color:var(--l2)}.ck-lg.s1{background:var(--l1s);border-color:var(--l1)}
+.ck-sticky{position:sticky;top:var(--ck-top,0px);z-index:5;background:var(--bg);padding-block:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.ck-sum{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.82rem}
+.ck-sum b{font-variant-numeric:tabular-nums}
+.ck-sum .sbtn{margin-left:auto}
+.ck-meter{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft-fill);border:1px solid var(--line);flex:1 1 160px;min-width:120px}
+.ck-meter i{display:block;height:100%}.ck-meter .m4{background:var(--l4)}.ck-meter .m3{background:var(--l3)}.ck-meter .m2{background:var(--l2)}.ck-meter .m1{background:var(--l1)}
+.ck-h{margin:20px 0 0;font-size:1.02rem;background:var(--a);color:#fff;padding:8px 14px;border-radius:12px 12px 0 0}
+.ck-grp{border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;background:var(--card);overflow:hidden}
+.ck-row{padding:12px 14px;border-top:1px solid var(--line)}.ck-row:first-child{border-top:none}
+.ck-row.r4{background:var(--l4s)}.ck-row.r3{background:var(--l3s)}.ck-row.r2{background:var(--l2s)}.ck-row.r1{background:var(--l1s)}
+.ck-txt{margin:0 0 8px;font-size:.95rem}
+.ck-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.78rem;color:var(--ink-soft);margin-bottom:8px}
+.ck-chip{display:inline-block;background:var(--a-soft);border:0;border-radius:7px;padding:2px 8px;font:600 .78rem inherit;font-family:inherit;color:var(--ink);cursor:pointer;text-decoration:none;margin:1px 0}
+.ck-chip:hover{background:var(--a);color:#fff}
+.ck-chip.page{background:var(--b-soft)}.ck-chip.page:hover{background:var(--b)}
+.ck-chip.film{background:var(--d-soft)}.ck-chip.film:hover{background:var(--d)}
+.ck-chip.none{background:transparent;border:1px dashed var(--line);color:var(--ink-soft);font-weight:500;cursor:default}
+.ck-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:640px){.ck-opts{grid-template-columns:repeat(2,minmax(0,1fr))}#ckCnt{display:none}}
+.ck-cell{position:relative;display:block}
+.ck-cell input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ck-cell span{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;font-size:.82rem;font-weight:600;min-height:44px}
+.ck-cell span::before{content:"";flex:0 0 auto;width:16px;height:16px;border:2px solid var(--ink-soft);border-radius:4px;background:var(--card)}
+.ck-cell.c4 input:checked+span{background:var(--l4s);border-color:var(--l4)}.ck-cell.c3 input:checked+span{background:var(--l3s);border-color:var(--l3)}
+.ck-cell.c2 input:checked+span{background:var(--l2s);border-color:var(--l2)}.ck-cell.c1 input:checked+span{background:var(--l1s);border-color:var(--l1)}
+.ck-cell input:checked+span::before{background:var(--a);border-color:var(--a);box-shadow:inset 0 0 0 3px var(--card)}
+.ck-cell input:focus-visible+span,.ck-chip:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.ck-rec,.ck-verz{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ck-rec{border-left:5px solid var(--a)}
+.ck-rec h3{margin:0 0 6px;font-size:1rem}.ck-rec p{margin:0 0 8px;font-size:.9rem}.ck-rec p:last-child{margin:0}
+.ck-verz summary{cursor:pointer;font-weight:600}.ck-verz ul{margin:8px 0 0;padding-left:1.2em;font-size:.86rem}.ck-verz li{margin:2px 0}
+.ck-vh,.ck-sek{font-size:.82rem;color:var(--ink-soft)}.ck-vh{margin:8px 0 0}
+.ck-note{font-size:.8rem;color:var(--ink-soft);margin-top:14px}
+.ka-task.ck-flash{outline:3px solid var(--a);outline-offset:3px;transition:outline-color 1s}
+@media print{.ck-sticky{position:static}.ck-chip{background:none!important;border:1px solid #999}}
+@media (max-width:640px){.ck-sum{flex-wrap:nowrap;gap:8px}.ck-meter{min-width:50px}.ck-sum .sbtn{padding:5px 9px;font-size:.75rem;white-space:nowrap}}
+
+/* ===== Abbildungen und Filmstreifen der Lernkarten ===== */
+
+.ck-titel{font-family:"Fraunces",serif;font-size:1.5rem;margin:.4em 0 .2em}
+.ck-sticky{top:var(--ck-top,0px)}
+/* ---------- Abschlusstest ---------- */
+.kgt-blk{margin:22px 0 8px}
+.kgt-card{border:1px solid var(--nv-border);border-left:5px solid var(--nv-border);border-radius:14px;background:var(--nv-surface);padding:12px 16px;margin:0 0 12px}
+.kgt-card.ok{border-left-color:var(--afb1)}.kgt-card.no{border-left-color:var(--afb3)}
+.kgt-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.kgt-typ{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--nv-accent-soft);color:var(--nv-accent-strong);border-radius:999px;padding:2px 10px}
+.kgt-nr{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--nv-text-muted)}
+.kgt-q{font-weight:600;margin:.4em 0 .6em}
+.kgt-fig{margin:6px 0;border:1px solid var(--nv-border);border-radius:10px;background:#fff;padding:4px;max-width:460px}
+.kgt-fig .kg-svg{margin:0 auto}
+.kgt-row{flex-direction:row}
+.kgt-score{position:sticky;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--nv-surface);border:1px solid var(--nv-border);border-radius:12px;padding:10px 14px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.08);margin-top:14px}
+/* ---------- Filmstreifen ---------- */
+.kg-film{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#1f2733;border-radius:12px;padding:12px 18px;margin:8px 0 12px;position:relative}
+.kg-film::before,.kg-film::after{content:"";position:absolute;top:6px;bottom:6px;width:6px;background:repeating-linear-gradient(#1f2733 0 7px,#fff 7px 13px)}
+.kg-film::before{left:5px}.kg-film::after{right:5px}
+.kg-fr{margin:0;background:#fff;border-radius:6px;padding:4px;position:relative;display:flex;flex-direction:column}
+.kg-fr .kg-svg{max-height:130px;margin:0 auto}
+.kg-fr-n{position:absolute;left:5px;top:4px;background:#1f2733;color:#fff;border-radius:50%;width:20px;height:20px;font:700 .75rem/20px "Public Sans",sans-serif;text-align:center;z-index:1}
+.kg-fr figcaption{font-size:.74rem;line-height:1.25;color:#27313f;text-align:center;padding:3px 2px 0}
+@media (max-width:640px){.kg-film{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- Übungsklassenarbeit ---------- */
+.ka-kopf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;border-bottom:1px solid var(--nv-border);padding-bottom:6px;margin-top:6px}
+.ka-titel{font-family:"Fraunces",serif;font-size:1.6rem;margin:.5em 0 .1em}
+.ka-thema{color:var(--nv-text-muted);margin:0 0 .6em}
+.ka-hinw{margin:.3em 0 0;padding-left:1.2em;font-size:.9rem}
+.ka-ptab td,.ka-ptab th{text-align:center}
+.ka-task{border:1px solid var(--nv-border);border-radius:14px;background:var(--nv-surface);margin:0 0 16px;overflow:hidden}
+.ka-band{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;font-size:.86rem;font-weight:700;color:#fff}
+.ka-band.afb1{background:var(--afb1)}.ka-band.afb2{background:var(--afb2)}.ka-band.afb3{background:var(--afb3)}
+.ka-body{padding:12px 16px}
+.ka-kopftext{font-weight:600;background:var(--nv-surface-2);border-radius:10px;padding:8px 12px}
+.ka-teil-aufg{margin:10px 0 14px}
+.ka-q{margin:0 0 8px}.ka-pkt{font:500 .78rem "IBM Plex Mono",monospace;color:var(--nv-text-muted)}
+.ka-opts{display:flex;flex-direction:column;gap:6px}
+.ka-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--nv-border);border-radius:10px;padding:8px 12px;background:var(--nv-surface-2);cursor:pointer}
+.ka-opt:hover{border-color:var(--nv-accent)}.ka-opt input{margin-top:.3em}
+.ka-l{font:700 .86rem "IBM Plex Mono",monospace;color:var(--nv-text-muted);min-width:1.2em}
+.ka-opt.right{border-color:var(--afb1);background:var(--afb1-soft)}.ka-opt.wrong{border-color:var(--afb3);background:var(--afb3-soft)}
+.ka-fb{margin-top:8px;border-radius:10px;padding:9px 13px;font-size:.92rem}
+.ka-fb.ok{background:var(--afb1-soft);border:1px solid var(--afb1)}.ka-fb.bad{background:var(--afb3-soft);border:1px solid var(--afb3)}.ka-fb.none{background:var(--nv-surface-2);color:var(--nv-text-muted)}
+.ka-zf{border:2px dashed var(--nv-border);border-radius:10px;padding:26px 12px;text-align:center;color:var(--nv-text-muted);font-size:.9rem;background:repeating-linear-gradient(0deg,transparent 0 19px,var(--kg-grid) 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,var(--kg-grid) 19px 20px)}
+.ka-rub{margin-top:10px;border:1px solid var(--afb2);border-radius:10px;padding:10px 12px;background:var(--afb2-soft)}
+.ka-krit{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer}.ka-krit input{margin-top:.3em;width:18px;height:18px}
+.ka-leiste{position:sticky;bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--nv-surface);border:1px solid var(--nv-border);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.ka-leiste span{flex:1;font-weight:600}
+.ka-result{border:2px solid var(--nv-accent);border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--nv-surface)}
+.ka-res{font-weight:700;font-size:1.05rem}
+.ck-flash{outline:3px solid var(--nv-accent);outline-offset:3px;transition:outline-color 1s}
+/* ---------- Lernkarten-Übersicht ---------- */
+.kg-kthumb{display:block;height:74px;margin-bottom:4px}.kg-kthumb .kg-svg{height:74px;width:auto;max-width:100%!important;margin:0 auto}
+/* ---------- Klappkarten ---------- */
+.kg-flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:12px 0 20px}
+.kg-flip{perspective:1200px;height:210px;cursor:pointer}
+.kg-flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.kg-flip.flipped .kg-flip-in{transform:rotateY(180deg)}
+.kg-flip-f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:14px;display:flex;flex-direction:column;border:1px solid var(--nv-border);background:var(--nv-surface)}
+.kg-flip-hinten{transform:rotateY(180deg);background:var(--nv-surface-2)}
+.kg-flip.a .kg-flip-vorn{border-top:5px solid var(--sss,#2f6f8a)}.kg-flip.b .kg-flip-vorn{border-top:5px solid var(--sws,#4c7a3a)}.kg-flip.c .kg-flip-vorn{border-top:5px solid var(--wsw,#5b4e9e)}.kg-flip.d .kg-flip-vorn{border-top:5px solid var(--afb3)}.kg-flip.e .kg-flip-vorn{border-top:5px solid var(--afb2)}.kg-flip.f .kg-flip-vorn{border-top:5px solid var(--ssw,#a6602a)}
+.kg-flip-tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--nv-text-muted);margin-bottom:6px}
+.kg-flip-body{flex:1;font-size:.95rem}.kg-flip-hint{font-size:.72rem;color:var(--nv-text-muted);text-align:right}
+@media print{.ka-leiste,.kgt-score,#ua-neu{display:none}.ka-task{break-inside:avoid}}

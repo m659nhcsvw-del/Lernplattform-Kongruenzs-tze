@@ -13,7 +13,10 @@
       <button data-goto="loes"><b>2 · ${B("Musterlösungen 5–12", "Зразки розв’язань 5–12")}</b><span>${B("Acht Sachaufgaben in 3D, Schritt für Schritt erklärt.", "Вісім задач у 3D, пояснено крок за кроком.")}</span></button>
       <button data-goto="aufg1"><b>3 · ${B("Aufgaben mit Lernhilfen", "Завдання з підказками")}</b><span>${B("Acht Aufgaben. Zu jeder gibt es drei Hilfen.", "Вісім завдань. До кожного є три підказки.")}</span></button>
       <button data-goto="aufg2"><b>4 · ${B("Aufgaben ohne Lernhilfen", "Завдання без підказок")}</b><span>${B("Acht Aufgaben zum selbstständigen Üben.", "Вісім завдань для самостійної роботи.")}</span></button>
-      <button data-goto="karten"><b>${B("Lernkarten", "Картки")}</b><span>${B("Acht Karten zum Ausdrucken und Falten.", "Вісім карток для друку та складання.")}</span></button>
+      <button data-goto="test"><b>5 · ${B("Abschlusstest", "Підсумковий тест")}</b><span>${B("20 Fragen wie in der Klassenarbeit – bei jedem Start neue Zahlen.", "20 питань як у контрольній — щоразу нові числа.")}</span></button>
+      <button data-goto="arbeit"><b>6 · ${B("Übungsklassenarbeit", "Тренувальна контрольна")}</b><span>${B("Aufbau wie die Klassenarbeit Nr. 2: 6 Aufgaben, 30 Punkte, 45 Minuten. Immer neue Werte.", "Як контрольна № 2: 6 завдань, 30 балів, 45 хвилин. Щоразу нові значення.")}</span></button>
+      <button data-goto="karten"><b>${B("Lernkarten", "Картки")}</b><span>${B("18 Karten mit Filmstreifen zum Ausdrucken und Falten, dazu Klappkarten.", "18 карток з кінострічкою для друку, а також картки-перевертні.")}</span></button>
+      <button data-goto="check"><b>${B("Checkliste", "Чек-лист")}</b><span>${B("Schätze dich ein und erhalte deinen Lernplan.", "Оціни себе й отримай план навчання.")}</span></button>
       <button data-goto="videos"><b>${B("Videos", "Відео")}</b><span>${B("Kurze Erklärvideos zum Anschauen.", "Короткі навчальні відео.")}</span></button>
     </div>
     <h3>${B("Probiere es gleich aus", "Спробуй одразу")}</h3>
@@ -51,10 +54,11 @@
   /* ---------- Lernkarten ---------- */
   KG.REG("karten", function () {
     const K = KG.KARTEN, cls = { SSS: "sss", SWS: "sws", WSW: "wsw", SsW: "ssw" };
-    let h = `<div class="nv-lede">${B("<b>Lernkarten.</b> Es gibt 8 Karten im Format DIN A6 (zwei Blätter DIN A5 quer, in der Mitte gefaltet). <b>Vorderseite:</b> Aufgabe. <b>Rückseite:</b> Musterlösung mit Zeichnung. <b>Innenseiten:</b> der Kongruenzsatz mit Merksatz, Vorgehen und häufigen Fehlern. Tippe auf eine Karte. Dort kannst du sie drucken.", "<b>Картки.</b> Є 8 карток формату DIN A6 (два аркуші DIN A5 горизонтально, складені посередині). <b>Лицьовий бік:</b> завдання. <b>Зворотний бік:</b> зразок розв’язання з кресленням. <b>Усередині:</b> ознака з правилом, порядком дій і типовими помилками. Натисни на картку. Там її можна надрукувати.")}</div>`;
-    [[0, B("Einfache Konstruktionsaufgaben", "Прості завдання на побудову")], [1, B("Textaufgaben mit mehrstufiger Konstruktion", "Текстові задачі з побудовою в кілька кроків")]].forEach((g) => {
-      h += `<h3>${g[1]}</h3><div class="kg-kartengrid">` + K.filter((k) => k.art === g[0]).map((k) => `<a class="kg-kartenlink ${cls[k.satz]}" href="lernkarten.html#k${k.nr}"><span class="kg-kn">${B("Karte", "Картка")} ${k.nr} · ${k.satz}</span><b>${T(k.titel)}</b></a>`).join("") + `</div>`;
+    let h = `<div class="nv-lede">${B("<b>Lernkarten.</b> 18 Karten im Format DIN A6 (zwei Blätter DIN A5 quer, in der Mitte gefaltet) – sechs je Anforderungsbereich, passend zu den Kompetenzen der Checkliste. <b>Vorderseite:</b> Aufgabe mit Planfigur. <b>Rückseite:</b> Musterlösung mit Zeichnung. <b>Innen links:</b> die Konstruktion als Filmstreifen mit Merksatz. <b>Innen rechts:</b> der Kongruenzsatz mit Idee, Vorgehen und häufigen Fehlern. Tippe auf eine Karte. Dort kannst du den Film abspielen und die Karte drucken.", "<b>Картки.</b> 18 карток формату DIN A6 (два аркуші DIN A5 горизонтально, складені посередині) — по шість на кожен рівень, відповідно до компетенцій чек-листа. <b>Лицьовий бік:</b> завдання з плановою фігурою. <b>Зворотний бік:</b> зразок розв’язання з кресленням. <b>Усередині ліворуч:</b> побудова як кінострічка з правилом. <b>Усередині праворуч:</b> ознака з ідеєю, порядком дій і типовими помилками. Натисни на картку — там можна переглянути фільм і надрукувати картку.")}</div>`;
+    [[1, B("AFB I – Grundwissen: einfache Konstruktionen", "AFB I — базові знання: прості побудови")], [2, B("AFB II – Anwenden: Sachaufgaben mit mehrstufiger Konstruktion", "AFB II — застосування: текстові задачі з побудовою в кілька кроків")], [3, B("AFB III – Untersuchen und begründen", "AFB III — дослідження й обґрунтування")]].forEach((g) => {
+      h += `<h3>${g[1]}</h3><div class="kg-kartengrid">` + K.filter((k) => k.afb === g[0]).map((k) => { let bild = ""; try { const kon = KG.kon(); k.kon(kon); bild = KG.svgKon(kon, { rand: 0.6, sc: 12, karo: false }); } catch (e) { } return `<a class="kg-kartenlink ${cls[k.satz]}" href="lernkarten.html#k${k.nr}"><span class="kg-kthumb">${bild}</span><span class="kg-kn">${B("Karte", "Картка")} ${k.nr} · ${k.satz}</span><b>${T(k.titel)}</b></a>`; }).join("") + `</div>`;
     });
+    h += KG.klappkarten ? KG.klappkarten() : "";
     return h;
   });
 
@@ -70,6 +74,7 @@
     ["b", "uQ3K4aCH1DM", ["Winkelgrößen in Dreiecken berechnen", "Обчислення кутів у трикутниках"], "2:15", "", "Cornelsen Verlag · Fundamente der Mathematik"],
     ["b", "IDohJZKzGDM", ["Mit dem Maßstab Längen in der Wirklichkeit berechnen", "Масштаб: обчислення справжніх довжин"], "1:35", "", "Cornelsen Verlag · Fundamente der Mathematik"]
   ];
+  KG.VID = VID;
   KG.REG("videos", function () {
     const gr = { a: B("A · Die Kongruenzsätze: Dreiecke konstruieren", "A · Ознаки рівності: побудова трикутників"), b: B("B · Grundlagen: Winkel und Maßstab", "B · Основи: кути й масштаб") };
     let h = `<div class="nv-lede">${B("<b>Kurze Erklärvideos.</b> Die Videos liegen auf YouTube. Ein Tipp öffnet das Video in einem neuen Fenster. Die meisten Videos stammen vom Cornelsen Verlag (Reihe „Fundamente der Mathematik“). Sie sind auf Deutsch.", "<b>Короткі навчальні відео.</b> Відео розміщені на YouTube. Натискання відкриває відео в новому вікні. Більшість відео — від видавництва Cornelsen (серія «Fundamente der Mathematik»). Вони німецькою мовою.")}</div>`;

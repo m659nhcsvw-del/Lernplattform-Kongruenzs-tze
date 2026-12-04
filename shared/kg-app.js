@@ -8,7 +8,7 @@
   const KG = G.KG, T = KG.T;
   const CONTENT = {};
   KG.REG = function (panel, fn) { CONTENT[panel] = fn; };
-  const TABS = ["start", "theorie", "loes", "aufg1", "aufg2", "karten", "videos", "wissen"];
+  const TABS = ["start", "theorie", "loes", "aufg1", "aufg2", "test", "karten", "arbeit", "check", "videos", "wissen"];
   const I18N = {
     eyebrow: ["Jahrgang 7 · Mathematik · Geometrie", "7 клас · Математика · Геометрія"],
     title: ["Kongruenzsätze Jg. 7 / Eri", "Ознаки рівності трикутників 7 кл. / Eri"],
@@ -17,6 +17,7 @@
     tabs: {
       start: ["Start", "Початок"], theorie: ["1 · Theorie", "1 · Теорія"], loes: ["2 · Musterlösungen 5–12", "2 · Зразки розв’язань 5–12"],
       aufg1: ["3 · Aufgaben mit Lernhilfen", "3 · Завдання з підказками"], aufg2: ["4 · Aufgaben ohne Lernhilfen", "4 · Завдання без підказок"],
+      test: ["5 · Abschlusstest", "5 · Підсумковий тест"], arbeit: ["6 · Übungsklassenarbeit", "6 · Тренувальна контрольна"], check: ["Checkliste", "Чек-лист"],
       karten: ["Lernkarten", "Картки"], videos: ["Videos", "Відео"], wissen: ["Wissensspeicher", "Довідник"]
     }
   };

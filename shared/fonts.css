@@ -1,0 +1,6 @@
+/* fonts.css — Schriften lokal eingebunden (keine Verbindung zu Google-Servern) */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/fraunces-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url("../fonts/IBMPlexMono-Regular.ttf") format("truetype");}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600 700;font-display:swap;src:url("../fonts/IBMPlexMono-Bold.ttf") format("truetype");}
+/* Public Sans: wird automatisch verwendet, wenn die Dateien in fonts/ liegen (siehe README); sonst Systemschrift */
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:local("Public Sans");}
